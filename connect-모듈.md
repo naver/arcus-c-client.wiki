@@ -1,13 +1,13 @@
 # memcached_connect()
 
-[connect 모듈](https://github.com/naver/arcus-c-client/blob/master/libmemcached/connect.cc)의 최초 진입은 [memcached_connect()](https://github.com/naver/arcus-c-client/blob/3ac56dd98ec70b3babc4478446326f5462fac00a/libmemcached/connect.cc#L606-L677) 함수로 시작됩니다.
+[connect 모듈](https://github.com/naver/arcus-c-client/blob/master/libmemcached/connect.cc)의 최초 진입은 memcached_connect() 함수로 시작됩니다.
 
 memcached_connect() 함수는 memcached 객체가 arcus-memcached 서버와 통신을 하기 위해 연결을 수립하는 기능을 수행합니다. 이 과정에서 다른 함수들을 호출하는데, 그 함수들은 다음과 같습니다.
 
-- [backoff_handling()](https://github.com/naver/arcus-c-client/blob/3ac56dd98ec70b3babc4478446326f5462fac00a/libmemcached/connect.cc#L553-L604) - arcus-memcached 서버의 상태가 timeout 상태라면 retry time 조건을 만족하는지 확인하는 함수
-- [network_connect()](https://github.com/naver/arcus-c-client/blob/3ac56dd98ec70b3babc4478446326f5462fac00a/libmemcached/connect.cc#L396-L544) - 실제 연결을 시도하는 함수
-- [memcached_version_instance()](https://github.com/naver/arcus-c-client/blob/3ac56dd98ec70b3babc4478446326f5462fac00a/libmemcached/version.cc#L262-L278) - 연결이 수립되었을 때 arcus-memcached의 version에 따라 다른 통신 프로토콜을 사용하기 위해 arcus-memcached 서버의 version을 요청하는 함수
-- [memcached_mark_server_for_timeout()](https://github.com/naver/arcus-c-client/blob/3ac56dd98ec70b3babc4478446326f5462fac00a/libmemcached/server.hpp#L97-L126) - 연결을 시도했으나 연결이 수립되지 않았을 때 arcus-memcached 서버 상태를 timeout 상태로 마크하는 함수
+- backoff_handling() - arcus-memcached 서버의 상태가 timeout 상태라면 retry time 조건을 만족하는지 확인하는 함수
+- network_connect() - 실제 연결을 시도하는 함수
+- [memcached_version_instance()](https://github.com/naver/arcus-c-client/blob/master/libmemcached/version.cc) - 연결이 수립되었을 때 arcus-memcached의 version에 따라 다른 통신 프로토콜을 사용하기 위해 arcus-memcached 서버의 version을 요청하는 함수
+- [memcached_mark_server_for_timeout()](https://github.com/naver/arcus-c-client/blob/master/libmemcached/server.hpp) - 연결을 시도했으나 연결이 수립되지 않았을 때 arcus-memcached 서버 상태를 timeout 상태로 마크하는 함수
 
 ## backoff_handling()
 
@@ -21,7 +21,7 @@ server 객체의 상태가 timeout이면 현재 시간이 마지막으로 연결
 
 memcached_connect() 함수 내에서 실제 연결 시도를 수행하는 함수입니다.
 
-우선 server 객체에 연결을 해야 하는 host 정보가 저장되어 있지 않을 경우, [set_hostinfo()](https://github.com/naver/arcus-c-client/blob/3ac56dd98ec70b3babc4478446326f5462fac00a/libmemcached/connect.cc#L125-L186) 함수를 호출하여 host 정보를 저장합니다.
+우선 server 객체에 연결을 해야 하는 host 정보가 저장되어 있지 않을 경우, set_hostinfo() 함수를 호출하여 host 정보를 저장합니다.
 
 ### set_hostinfo()
 
@@ -37,13 +37,13 @@ set_hostinfo() 함수에서 host 정보가 저장된 후에는 network_connect()
 
 socket() system call에서 에러가 발생한 경우 연결 실패로 간주합니다.
 
-socket file descriptor를 할당 받은 후에는 [set_socket_options()](https://github.com/naver/arcus-c-client/blob/3ac56dd98ec70b3babc4478446326f5462fac00a/libmemcached/connect.cc#L225-L343) 함수를 호출하여 필요한 socket 옵션들을 setsockopt() system call로 설정합니다.
+socket file descriptor를 할당 받은 후에는 set_socket_options() 함수를 호출하여 필요한 socket 옵션들을 setsockopt() system call로 설정합니다.
 
 set_socket_options() 함수를 호출한 뒤 connect() system call을 통해 연결을 시도합니다.
 
 connect() system call에서 에러가 발생하지 않았다면 곧바로 연결이 수립된 것으로 판별합니다.
 
-socket이 non-blocking 모드로 설정되어 있기 때문에 EWOULDBLOCK, EINPROGRESS, EALREADY 에러가 발생하는 경우에는 연결 수립을 맺는 중으로 판별하여 [connect_poll()](https://github.com/naver/arcus-c-client/blob/3ac56dd98ec70b3babc4478446326f5462fac00a/libmemcached/connect.cc#L45-L123) 함수를 호출합니다.
+socket이 non-blocking 모드로 설정되어 있기 때문에 EWOULDBLOCK, EINPROGRESS, EALREADY 에러가 발생하는 경우에는 연결 수립을 맺는 중으로 판별하여 connect_poll() 함수를 호출합니다.
 
 ### connect_poll()
 
