@@ -6,7 +6,7 @@ memcached_connect() 함수는 memcached 객체가 arcus-memcached 서버와 통�
 
 - [backoff_handling()](https://github.com/naver/arcus-c-client/blob/3ac56dd98ec70b3babc4478446326f5462fac00a/libmemcached/connect.cc#L553-L604) - arcus-memcached 서버의 상태가 timeout 상태라면 retry time 조건을 만족하는지 확인하는 함수
 - [network_connect()](https://github.com/naver/arcus-c-client/blob/3ac56dd98ec70b3babc4478446326f5462fac00a/libmemcached/connect.cc#L396-L544) - 실제 연결을 시도하는 함수
-- [memcached_version_instance()](https://github.com/naver/arcus-c-client/blob/3ac56dd98ec70b3babc4478446326f5462fac00a/libmemcached/version.cc#L262-L278) - 연결이 수립되었을 때 arcus-memcached의 version에 따라 다른 통신 프로토콜을 사용하기 위해 arcus-memcached 서버의 version을 요청하는 함수. version 연산이므로 version 모듈에 속함
+- [memcached_version_instance()](https://github.com/naver/arcus-c-client/blob/3ac56dd98ec70b3babc4478446326f5462fac00a/libmemcached/version.cc#L262-L278) - 연결이 수립되었을 때 arcus-memcached의 version에 따라 다른 통신 프로토콜을 사용하기 위해 arcus-memcached 서버의 version을 요청하는 함수
 - [memcached_mark_server_for_timeout()](https://github.com/naver/arcus-c-client/blob/3ac56dd98ec70b3babc4478446326f5462fac00a/libmemcached/server.hpp#L97-L126) - 연결을 시도했으나 연결이 수립되지 않았을 때 arcus-memcached 서버 상태를 timeout 상태로 마크하는 함수
 
 ## backoff_handling()
