@@ -43,7 +43,7 @@ set_socket_options() 함수를 호출한 뒤 connect() system call을 통해 연
 
 connect() system call에서 에러가 발생하지 않았다면 곧바로 연결이 수립된 것으로 판별합니다.
 
-socket이 non-blocking 모드로 설정되어 있기 때문에 EWOULDBLOCK, EINPROGRESS, EALREADY 에러가 발생하는 경우에는 연결 수립을 맺는 중으로 판별하여 connect_poll() 함수를 호출합니다.
+socket이 non-blocking 모드로 설정되어 있기 때문에 EWOULDBLOCK, EINPROGRESS, EALREADY 에러가 발생하는 경우에는 연결 수립을 맺는 중으로 판별하여 [connect_poll()](https://github.com/naver/arcus-c-client/blob/3ac56dd98ec70b3babc4478446326f5462fac00a/libmemcached/connect.cc#L45-L123) 함수를 호출합니다.
 
 ### connect_poll()
 
