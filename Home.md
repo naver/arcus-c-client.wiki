@@ -8,7 +8,7 @@ arcus-c-client의 연산은 다음과 같은 순서로 이뤄집니다.
 
 connect 모듈, io 모듈에 관하여 먼저 정리한 뒤 do 모듈, response 모듈을 정리하고자 합니다.
 
-- [connect 모듈](https://github.com/naver/arcus-c-client/wiki/connect-%EB%AA%A8%EB%93%88) - arcus-memcached 서버와의 연결 수립을 담당
-- [io 모듈](https://github.com/naver/arcus-c-client/wiki/io-%EB%AA%A8%EB%93%88) - arcus-memcached 서버와의 통신을 담당
-- do 모듈
+- [connect 모듈](https://github.com/naver/arcus-c-client/wiki/connect-%EB%AA%A8%EB%93%88) - arcus-memcached 서버와의 연결 수립을 담당하는 모듈
+- [io 모듈](https://github.com/naver/arcus-c-client/wiki/io-%EB%AA%A8%EB%93%88) - arcus-memcached 서버와의 통신을 담당하는 모듈
+- [do 모듈](https://github.com/naver/arcus-c-client/wiki/do-%EB%AA%A8%EB%93%88) - socket write를 간편하게 할 수 있는 write 유틸리티 모듈
 - response 모듈
