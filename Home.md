@@ -11,4 +11,4 @@ connect 모듈, io 모듈에 관하여 먼저 정리한 뒤 do 모듈, response 
 - [connect 모듈](https://github.com/naver/arcus-c-client/wiki/connect-%EB%AA%A8%EB%93%88) - arcus-memcached 서버와의 연결 수립을 담당하는 모듈
 - [io 모듈](https://github.com/naver/arcus-c-client/wiki/io-%EB%AA%A8%EB%93%88) - arcus-memcached 서버와의 통신을 담당하는 모듈
 - [do 모듈](https://github.com/naver/arcus-c-client/wiki/do-%EB%AA%A8%EB%93%88) - socket write를 간편하게 할 수 있는 write 유틸리티 모듈
-- response 모듈
+- [response 모듈](https://github.com/naver/arcus-c-client/wiki/response-%EB%AA%A8%EB%93%88) - socket read를 수행하고 그 결과를 객체로 반환하는 read 유틸리티 모듈입니다.
