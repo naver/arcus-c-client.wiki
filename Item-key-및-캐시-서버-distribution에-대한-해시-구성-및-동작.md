@@ -89,7 +89,7 @@
       - zookeeper를 사용하는 경우 : `[hostname]:[port]-[pointer number]`
       - zookeeper를 사용하지 않는 경우 : `/[hostname]:[port]-[pointer number]`
   - MEMCACHED_DISTRIBUTION_CONSISTENT_WEIGHTED
-    - ketama weight를 true로 설정한 경우 해당 type으로 변경됩니다.
+    - ketama weight가 true로 설정됩니다.
 
 ## ketama weight
 - continuum hash ring 구성 시 서버 노드 포인터 개수에 대한 가중치 값입니다.
@@ -112,13 +112,26 @@
     - 서버마다 서로 다른 포인터 개수 지정 불가
     - hash 알고리즘 : base_hash (지정된 알고리즘)
 - weight 설정 시, 자동으로 distribution type이 변경되는 문제가 있습니다.
-  - 해당 로직에서 다음과 같은 주석이 있으며, 최신 버전의 libmemcached에서도 수정되지 않고 있습니다.
+  - 최신 libmemcached weight 설정에 대한 로직은 아래와 같습니다.
+    ```c
+    case MEMCACHED_BEHAVIOR_KETAMA_WEIGHTED: {
+        if (bool(data) == false) {
+          return memcached_behavior_set(ptr, MEMCACHED_BEHAVIOR_KETAMA, true);
+        }
+
+        (void) memcached_behavior_set_key_hash(ptr, MEMCACHED_HASH_MD5);
+        (void) memcached_behavior_set_distribution_hash(ptr, MEMCACHED_HASH_MD5);
+        /**
+          @note We try to keep the same distribution going. This should be deprecated and rewritten.
+        */
+        return memcached_behavior_set_distribution(ptr, MEMCACHED_DISTRIBUTION_CONSISTENT_WEIGHTED);
+    }
     ```
-     /**
-       @note We try to keep the same distribution going. This should be deprecated and rewritten.
-     */
-    ```
-  - 
+    - 현재 사용중인 distribution 방식에 관계 없이 무조건 `CONSISTENT_WEIGHTED` 혹은 `CONSISTENT_KETAMA`로 변경됩니다.
+    - arcus에서 사용하는 `KETAMA_SPY` type에서 weight를 주고 싶을 시
+      1. 먼저 weight를 true로 변경하여 distribution type을 `CONSISTENT_WEIGHTED`로 변경
+      2. 그 다음 distribution type을 변경하여 `KETAMA_WEIGHT`로 변경
+    - 이 과정에서 distribution type이 2번 변경되어 continuum hash ring을 두 번 구성하게 됩니다.
 
 
 ## 참조
