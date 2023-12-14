@@ -1,1 +1,3 @@
-[arcus 연산 모듈](https://github.com/naver/arcus-c-client/wiki/arcus-%EC%97%B0%EC%82%B0-%EB%AA%A8%EB%93%88)
+## Implementation details
+- [arcus 연산 모듈](arcus-연산-모듈)
+- [connect 모듈](connect-모듈)
