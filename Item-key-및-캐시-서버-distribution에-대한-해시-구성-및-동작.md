@@ -1,8 +1,8 @@
 ## Item key 관련 hash function(base_hash) 지정
+- base_hash(기본 hash function)를 설정하며, 이후 Item key를 해당 function을 통해 해싱합니다. 
 - default
   - libmemcached : `one at a time(Jenkins hash)`
-  - arcus : `md5` (memcached_behavior_set_key_hash() 호출)
-- 단일 서버를 활용할 경우 해싱 알고리즘에 관계없이 해싱을 하지않고, 0을 반환합니다.
+  - arcus : `md5`[1](arcus-c-client-init-코드-일부-(do_arcus_init)) 
 - 관련 함수
 
   ```c
@@ -24,6 +24,7 @@
       MEMCACHED_HASH_CUSTOM,
       MEMCACHED_HASH_MAX, //it is used for error
     ```
+- 단일 서버를 활용할 경우 해싱 알고리즘에 관계없이 해싱을 하지않고, 0을 반환합니다.
 - key 해싱 시마다 특별히 해싱 알고리즘을 지정하지 않으면, 설정된 base_hash(기본 hash function)를 활용하게 됩니다.
 
 ## 캐시 서버 distribution 관련 hash function(distribution_hash) 지정
@@ -81,3 +82,12 @@
        @note We try to keep the same distribution going. This should be deprecated and rewritten.
      */
     ```
+
+
+## 참조
+### arcus c client init 코드 일부 (do_arcus_init)
+```c
+  memcached_behavior_set(mc, MEMCACHED_BEHAVIOR_KETAMA_WEIGHTED, 1);
+  memcached_behavior_set(mc, MEMCACHED_BEHAVIOR_DISTRIBUTION,    MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA_SPY);
+  memcached_behavior_set_key_hash(mc, MEMCACHED_HASH_MD5);
+```
