@@ -2,7 +2,7 @@
 - base_hash(기본 hash function)를 설정하며, 이후 Item key를 해당 function을 통해 해싱합니다. 
 - default
   - libmemcached : `one at a time(Jenkins hash)`
-  - arcus : `md5`[1](arcus-c-client-init-코드-일부-(do_arcus_init)) 
+  - arcus : `md5`[1](arcus-init) 
 - 관련 함수
 
   ```c
@@ -85,8 +85,10 @@
 
 
 ## 참조
-### arcus c client init 코드 일부 (do_arcus_init)
+
+##arcus init
 ```c
+  //static inline arcus_return_t do_arcus_init
   memcached_behavior_set(mc, MEMCACHED_BEHAVIOR_KETAMA_WEIGHTED, 1);
   memcached_behavior_set(mc, MEMCACHED_BEHAVIOR_DISTRIBUTION,    MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA_SPY);
   memcached_behavior_set_key_hash(mc, MEMCACHED_HASH_MD5);
