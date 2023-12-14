@@ -86,7 +86,7 @@
 
 ## 참조
 
-##arcus init
+## arcus init
 ```c
   //static inline arcus_return_t do_arcus_init
   memcached_behavior_set(mc, MEMCACHED_BEHAVIOR_KETAMA_WEIGHTED, 1);
