@@ -37,12 +37,12 @@
   memcached_return_t memcached_behavior_set_distribution_hash(memcached_st *ptr, memcached_hash_t type)
   ```
 ## distribution type
+- item key에 대한 서버 클러스터 내에 distribution 방식에 대한 설정입니다.
 - default
   - libmemcached : `MEMCACHED_DISTRIBUTION_MODULA`
   - arcus : `MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA_SPY`
-- item key에 대한 서버 클러스터 내에 distribution 방식에 대한 설정입니다.
 - `KETAMA_SPY`는 `KETAMA`와 동작은 같으나 서버 해시 키 구성이 java client 와 동일
-- 가지는 type은 아래와 같습니다.
+- 전체 type은 아래와 같습니다.
 
   ```c
     MEMCACHED_DISTRIBUTION_MODULA,
@@ -54,14 +54,13 @@
     MEMCACHED_DISTRIBUTION_VIRTUAL_BUCKET,
     MEMCACHED_DISTRIBUTION_CONSISTENT_MAX
   ```
-  - 해당 type 중 continuum hash ring을 구성하는 type은 아래와 같습니다.
-
-    ```c
-      MEMCACHED_DISTRIBUTION_CONSISTENT,
-      MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA,
-      MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA_SPY,
-      MEMCACHED_DISTRIBUTION_CONSISTENT_WEIGHTED
-    ```
+- 전체 type 중 continuum hash ring을 구성하는 type은 아래와 같습니다.
+  ```c
+    MEMCACHED_DISTRIBUTION_CONSISTENT,
+    MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA,
+    MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA_SPY,
+    MEMCACHED_DISTRIBUTION_CONSISTENT_WEIGHTED
+  ```
 
 ## ketama weight
 - 초기 default 값
