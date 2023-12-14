@@ -26,12 +26,13 @@
         MEMCACHED_HASH_MAX, //it is used for error
         ```
 
-- 캐시 서버 distribution 관련 해시 방식(distribution_hash) 지정
+- 캐시 서버 distribution 관련 hash function(distribution_hash) 지정
   - default
     - libmemcached : `one at a time(Jenkins hash)`
     - arcus : `md5`
   - 현재 distribution 구성에서 실제로 활용하고 있지 않습니다.
   - 관련 함수
+
     ```c
     memcached_return_t memcached_behavior_set_distribution_hash(memcached_st *ptr, memcached_hash_t type)
     ```
@@ -40,7 +41,7 @@
     - libmemcached : `MEMCACHED_DISTRIBUTION_MODULA`
     - arcus : `MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA_SPY`
   - item key에 대한 서버 클러스터 내에 distribution 방식에 대한 설정입니다.
-  - `KETAMA_SPY`는 `KETAMA`와 동작은 같으나 서버 해시 키 구성이 spymemcached 와 동일
+  - `KETAMA_SPY`는 `KETAMA`와 동작은 같으나 서버 해시 키 구성이 java client 와 동일
   - 가지는 type은 아래와 같습니다.
 
     ```c
