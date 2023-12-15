@@ -73,8 +73,6 @@
   - MEMCACHED_DISTRIBUTION_CONSISTENT
     - 해당 방식의 distribution 동작 방식은 KETAMA와 동일합니다.
   - MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA
-    - 서버 당 노드 포인터 개수가 100개 입니다.
-    - distribution에 활용되는 해시 함수는 base_hash 입니다.
     - 해싱에 사용되는 서버 노드 포인터 키 구성이 다음과 같습니다.
       - 서버가 default port(11211)을 사용하는 경우
         - weight == false : `[hostname]-[1~100]`
@@ -84,8 +82,6 @@
         - weight == true : `[hostname]:[port]-[1~40]`
 
   - MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA_SPY
-    - 서버 당 노드 포인터 개수가 100개입니다.
-    - distribution에 활용되는 해시 함수는 base_hash 입니다.
     - 해싱에 사용되는 서버 노드 포인터 키 구성이 다음과 같습니다.
       - zookeeper를 사용하는 경우
         - weight == false : `[hostname]:[port]-[0~99]`
@@ -96,7 +92,6 @@
 
   - MEMCACHED_DISTRIBUTION_CONSISTENT_WEIGHTED
     - ketama weight가 true로 설정됩니다.
-    - 서버 당 노드 포인터 개수가 160개 입니다. (weight 값이 모두 동일한 경우)
     - distribution에 활용되는 해시 함수는 md5 입니다.
       - md5 결과가 128bit 이므로 한 번의 해싱 결과로 4개의 키가 생성됩니다.
     - 해싱에 사용되는 서버 노드 포인터 키 구성은 다음과 같습니다.
