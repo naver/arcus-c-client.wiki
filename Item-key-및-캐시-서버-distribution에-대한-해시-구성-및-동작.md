@@ -1,7 +1,20 @@
+C Client에서 서버 클러스터 환경 내 Item key 분배 방식에 대한 내용입니다.
+
+libmemcached에서는 10가지의 해시 알고리즘을 내장하고 있으며, Item key에 대한 해시(base_hash)와 서버 distribution을 위한 해시(distribution_hash)를 따로 지정할 수 있습니다.
+  - [Item key 관련 hash function(base_hash) 지정](#Item-key-관련-hash-functionbase_hash-지정)
+  - [캐시 서버 distribution 관련 hash function(distribution_hash) 지정](#캐시-서버-distribution-관련-hash-functiondistribution_hash-지정)
+
+distribution 방식의 경우 7가지의 distribution 방식을 지정 가능하며, 그 중 4가지 방식이 continuum hash ring을 구성하게 됩니다.
+  - [distribution type](#distribution-type)
+
+continuum hash ring 구성 시 weight를 줌으로써 생성되는 서버마다의 노드 포인터 수를 다르게 지정할 수 있습니다.
+  - [ketama weight](#ketama-weight)
+
+
 ## Item key 관련 hash function(base_hash) 지정
 - base_hash(기본 hash function)를 설정하며, 이후 Item key를 해당 function을 통해 해싱합니다. 
 - default
-  - libmemcached : `one at a time(Jenkins hash)`
+  - libmemcached : `one at a time`
   - arcus : `md5` [<sup>참조</sup>](#arcus-c-client-init)
 - 관련 함수
 
@@ -24,7 +37,7 @@
       MEMCACHED_HASH_CUSTOM,
       MEMCACHED_HASH_MAX, //it is used for error
     ```
-- 기본적으로 해당 함수를 활용하나 Item key 마다 직접 해싱 알고리즘을 선택할 수도 있다.
+- 일반적으로 `memcached_behavior_set_key_hash` 함수를 활용하나 아래의 함수를 통해 Item key 마다 직접 해싱 알고리즘을 선택할 수도 있습니다.
   ```c
   uint32_t libhashkit_digest(const char *key, size_t key_length, hashkit_hash_algorithm_t hash_algorithm)
   {
