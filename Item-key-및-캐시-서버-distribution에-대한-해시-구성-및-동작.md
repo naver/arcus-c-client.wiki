@@ -1,14 +1,10 @@
 해당 문서는 C Client에서 서버 클러스터 환경 내 Item key 분배 방식에 대한 내용입니다.
 
-- C Client에서는 10가지의 해시 알고리즘이 존재하며, 이 해시 알고리즘은 base_hash 와 distribution_hash 를 지정하는 데에 활용됩니다.
-  - [base_hash](#base_hash)
-  - [distribution_hash](#distribution_hash)
+- C Client에서는 10가지의 해시 알고리즘이 존재하며, 이 해시 알고리즘은 [base_hash](#base_hash), [distribution_hash](#distribution_hash)를 지정하는 데에 활용됩니다.
 
-- 서버 클러스터의 distribution 방식의 경우 7가지의 distribution type을 지정 가능하며, 그 중 4가지 방식이 continuum hash ring을 구성하게 됩니다.
-  - [distribution type](#distribution-type)
+- 서버 클러스터의 distribution 방식의 경우 7가지의 [distribution type](#distribution-type)을 지정 가능하며, 그 중 4가지 방식이 continuum hash ring을 구성하게 됩니다.
 
-- continuum hash ring 구성 시 weight를 줌으로써 생성되는 서버마다의 노드 포인터 수를 다르게 지정할 수 있습니다.
-  - [ketama weight](#ketama-weight)
+- continuum hash ring 구성 시 [ketama weight](#ketama-weight)를 줌으로써 생성되는 서버마다의 노드 포인터 수를 다르게 지정할 수 있습니다.
 
 ## Hash Function 지정
 ### base_hash
