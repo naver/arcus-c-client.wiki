@@ -76,15 +76,24 @@
     - 서버 당 노드 포인터 개수가 100개 입니다.
     - distribution에 활용되는 해시 함수는 base_hash 입니다.
     - 해싱에 사용되는 서버 노드 포인터 키 구성이 다음과 같습니다.
-      - 서버가 default port(11211)을 사용하는 경우 : `[hostname]-[1~100]`
-      - 서버에 port 주어진 경우 : `[hostname]:[port]-[1~100]`
+      - 서버가 default port(11211)을 사용하는 경우
+        - weight == false : `[hostname]-[1~100]`
+        - weight == true : `[hostname]-[1~40]`
+      - 서버에 port 주어진 경우
+        - weight == false : `[hostname]:[port]-[1~100]`
+        - weight == true : `[hostname]:[port]-[1~40]`
 
   - MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA_SPY
     - 서버 당 노드 포인터 개수가 100개입니다.
     - distribution에 활용되는 해시 함수는 base_hash 입니다.
     - 해싱에 사용되는 서버 노드 포인터 키 구성이 다음과 같습니다.
-      - zookeeper를 사용하는 경우 : `[hostname]:[port]-[0~99]`
-      - zookeeper를 사용하지 않는 경우 : `/[hostname]:[port]-[0~99]`
+      - zookeeper를 사용하는 경우
+        - weight == false : `[hostname]:[port]-[0~99]`
+        - weight == true : `[hostname]:[prot]-[0~39]`
+      - zookeeper를 사용하지 않는 경우
+        - weight == false : `/[hostname]:[port]-[0~159]`
+        - weight == true : `/[hostname]:[port]-[0~39]`
+
   - MEMCACHED_DISTRIBUTION_CONSISTENT_WEIGHTED
     - ketama weight가 true로 설정됩니다.
     - 서버 당 노드 포인터 개수가 160개 입니다. (weight 값이 모두 동일한 경우)
