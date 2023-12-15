@@ -87,7 +87,7 @@
       - zookeeper를 사용하지 않는 경우 : `/[hostname]:[port]-[0~99]`
   - MEMCACHED_DISTRIBUTION_CONSISTENT_WEIGHTED
     - ketama weight가 true로 설정됩니다.
-    - 서버 당 노드 포인터 개수가 160개 입니다.
+    - 서버 당 노드 포인터 개수가 160개 입니다. (weight 값이 모두 동일한 경우)
     - distribution에 활용되는 해시 함수는 md5 입니다.
       - md5 결과가 128bit 이므로 한 번의 해싱 결과로 4개의 키가 생성됩니다.
     - 해싱에 사용되는 서버 노드 포인터 키 구성은 다음과 같습니다.
@@ -99,8 +99,11 @@
 - 초기 default 값
   - libmemcached : `false`
   - arcus : `true`
-- weight 값에 대한 서버가 갖는 노드 포인터 수 공식은 아래와 같습니다.
-  - $\frac{weight_{host} \times {160}}{weight_{total} \times {n}}$
+- weight 값에 대한 서버가 갖는 노드 포인터 수는 아래와 같습니다.
+  - pointer_per_server = $\frac{weight_{host} \times {n_{servers}} \times {160}}{weight_{total}}$
+  - $weight_{host}$  = 해당 서버가 갖는 weight 값 (uint32_t)
+  - $weight_{total}$ = 클러스터 내 서버들이 갖는 weight의 총합 (uint64_t)
+  - $n_{servers}$    = 클러스터 내 서버들의 개수
 
 - `memcached_behavior_set` 함수를 활용하여 설정이 가능합니다.
 
