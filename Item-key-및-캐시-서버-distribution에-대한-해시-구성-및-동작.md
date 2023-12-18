@@ -72,8 +72,7 @@
     MEMCACHED_DISTRIBUTION_VIRTUAL_BUCKET,
     MEMCACHED_DISTRIBUTION_CONSISTENT_MAX
   ```
-- 전체 distribution type 중 consistent hash ring을 구성하는 type은 아래와 같습니다.
-  - distribution type과 [ketama weight](#ketama-weight) 값에 따라 구성 결과가 달라지게 됩니다.
+- 전체 distribution type 중 consistent hash ring을 구성하는 type은 아래와 같으며, distribution type과 [ketama weight](#ketama-weight) 값에 따라 구성 결과가 달라지게 됩니다.
   - `MEMCACHED_DISTRIBUTION_CONSISTENT`
     - 해당 방식의 distribution 동작 방식은 KETAMA와 동일합니다.
     - 이유에 대해서는 모르겠으나 [docs/man/memcached_behavior_get.3](https://github.com/naver/arcus-c-client/blob/cfe538c2294f9c600da29061429deb6693036c78/docs/man/memcached_behavior_get.3#L126C4-L126C4) 에서 관련 내용이 적혀있습니다.
@@ -103,6 +102,8 @@
     - 서버 노드 포인터 생성을 위해 해싱되는 문자열 구성이 다음과 같습니다.
       - 서버가 default port(11211)을 사용하는 경우 : `[hostname]-[1~40]`
       - 서버에 port 주어진 경우 : `[hostname]:[port]-[1~40]`
+  - distribution type 에 따라 결정된 문자열을 해싱하여 하나의 array에 넣은 뒤, 해시값 순으로 정렬 [<sup>4\)</sup>](#4-consistent-hash-ring-구성을-위한-정렬-중-충돌) 하여, consistent hash ring을 구성합니다.
+    - 이후 item key 해싱한 값을 consistent hash ring에서 이진 탐색을 활용하여 알맞은 서버를 찾습니다. 
 
 ### ketama weight
 - consistent hash ring 구성 시 각 서버마다의 포인터 개수에 대한 가중치 값입니다.
@@ -157,3 +158,6 @@ static inline arcus_return_t do_arcus_init(memcached_st *mc, ...)
 ### 3) 포인터 개수가 40개인 이유
 - ketama weight가 true인 경우, 무조건 md5 hash를 활용하게 됩니다.
 - md5 해싱 결과는 128 bit 이고, consistent hash ring의 포인터는 32bit이므로 하나의 해시값로부터 4개의 포인터를 얻을 수 있습니다.
+
+### 4) consistent hash ring 구성을 위한 정렬 중 동일 해시값 존재 시
+- 해당 해시값을 만든 hostname, port를 strcmp 함수를 활용하여 비교합니다.
