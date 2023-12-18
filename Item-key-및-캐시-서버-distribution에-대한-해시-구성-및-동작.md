@@ -50,7 +50,7 @@
 ## Distribution 방식
 ### distribution type
 - item key에 대한 서버 클러스터 내에 distribution 방식에 대한 설정입니다.
-- default
+- Default
   - libmemcached : `MEMCACHED_DISTRIBUTION_MODULA`
   - arcus : `MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA_SPY`
 
@@ -104,7 +104,7 @@
 
 ### ketama weight
 - consistent hash ring 구성 시 각 서버마다의 hash key 개수에 대한 가중치 값입니다.
-- 초기 default 값
+- Default
   - libmemcached : `false`
   - arcus : `true`
 - weight 값에 대한 서버가 갖는 포인터 수는 아래와 같습니다.
