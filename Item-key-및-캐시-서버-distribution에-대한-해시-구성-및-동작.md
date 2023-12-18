@@ -120,11 +120,11 @@
   ```
 - weight의 설정에 따라 consistent hash ring 구성 방식이 달라집니다.
   - weight == true
-    - 기본 서버 노드 포인터 개수 : 160개
+    - 서버 노드 당 hash key 개수 : 160개
     - 서버마다 서로 다른 포인터 개수 지정 가능
     - hash 알고리즘 : md5 (base_hash 관계없이 수행)
   - wehgit == false
-    - 기본 서버 노드 포인터 개수 : 100개 
+    - 서버 노드 당 hash key 개수 : 100개 
     - 서버마다 서로 다른 포인터 개수 지정 불가
     - hash 알고리즘 : base_hash (지정된 알고리즘)
 
