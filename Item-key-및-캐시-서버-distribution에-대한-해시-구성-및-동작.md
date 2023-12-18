@@ -37,7 +37,7 @@
       - `MEMCACHED_HASH_DEFAULT` 는 Jenkins hash 함수 중 하나인 one at a time 해시를 사용합니다.
       - `MEMCACHED_HASH_JENKINS` 는 Jenkins hash 함수 중 하나인 lookup3 해시를 사용합니다.
 
-###. distribution_hash
+### distribution_hash
 - distribution_hash는 실제 활용되고 있지 않습니다.
 - Default
   - libmemcached : `one at a time`
