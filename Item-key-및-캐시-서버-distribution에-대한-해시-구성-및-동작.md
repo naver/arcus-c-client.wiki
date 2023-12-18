@@ -33,6 +33,9 @@
       MEMCACHED_HASH_CUSTOM,
       MEMCACHED_HASH_MAX, //it is used for error
     ```
+  - MEMCACHED_HASH_DEFAULT 와 MEMCACHED_HASH_JENKINS 는 다른 해시를 의미합니다.
+    - MEMCACHED_HASH_DEFAULT 는 Jenkins hash 함수 중 하나인 one at a time 해시를 사용합니다.
+    - MEMCACHED_HASH_JENKINS 는 Jenkins hash 함수 중 하나인 lookup3 해시를 사용합니다.
 
 ### distribution_hash
 - 해당 해시 함수를 실제로 활용하고 있지는 않습니다.
