@@ -151,4 +151,4 @@ static inline arcus_return_t do_arcus_init(memcached_st *mc, ...)
 
 ### 3) 포인터 개수가 40개인 이유
 - ketama weight가 true인 경우, 무조건 md5 hash를 활용하게 됩니다.
-- md5 해싱 결과는 128 bit 이고, consistent hash ring의 hash key는 32bit이므로 하나의 포인터로부터 4개의 hash key를 얻을 수 있습니다.
+- md5 해싱 결과는 128 bit 이고, consistent hash ring의 포인터는 32bit이므로 하나의 해시값로부터 4개의 포인터를 얻을 수 있습니다.
