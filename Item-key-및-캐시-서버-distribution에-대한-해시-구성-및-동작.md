@@ -74,10 +74,14 @@
   ```
 - 전체 distribution type 중 consistent hash ring을 구성하는 type은 아래와 같습니다.
   - distribution type과 [ketama weight](#ketama-weight) 값에 따라 구성 결과가 달라지게 됩니다.
-  - MEMCACHED_DISTRIBUTION_CONSISTENT
+  - `MEMCACHED_DISTRIBUTION_CONSISTENT`
     - 해당 방식의 distribution 동작 방식은 KETAMA와 동일합니다.
-  - MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA
-    - 해싱에 사용되는 서버 노드 포인터 [<sup>2\)</sup>](#2-서버-노드-포인터) 생성을 위한 문자열 구성이 다음과 같습니다.
+    - 이유에 대해서는 모르겠으나 [docs/man/memcached_behavior_get.3](https://github.com/naver/arcus-c-client/blob/cfe538c2294f9c600da29061429deb6693036c78/docs/man/memcached_behavior_get.3#L126C4-L126C4) 에서 관련 내용이 적혀있습니다.
+      ```
+      Currently MEMCACHED_DISTRIBUTION_CONSISTENT is an alias for the value MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA.
+      ```
+  - `MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA`
+    - 서버 노드 포인터 [<sup>2\)</sup>](#2-서버-노드-포인터) 생성을 위해 해싱되는 문자열 구성이 다음과 같습니다.
       - 서버가 default port(11211)을 사용하는 경우
         - `ketama.weight == false` : [hostname]-[1~100]
         - `ketama.weight == true` : [hostname]-[1~40] [<sup>3\)</sup>](#3-포인터-개수가-40개인-이유)
@@ -85,8 +89,8 @@
         - `ketama.weight == false` : [hostname]:[port]-[1~100]
         - `ketama.weight == true` : [hostname]:[port]-[1~40]
 
-  - MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA_SPY
-    - 해싱에 사용되는 서버 노드 포인터 키 구성이 다음과 같습니다.
+  - `MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA_SPY`
+    - 서버 노드 포인터 생성을 위해 해싱되는 문자열 구성이 다음과 같습니다.
       - zookeeper를 사용하는 경우
         - `ketama.weight == false` : [hostname]:[port]-[0~99]
         - `ketama.weight == true` : [hostname]:[port]-[0~39]
@@ -94,16 +98,14 @@
         - `ketama.weight == false` : /[hostname]:[port]-[0~159]
         - `ketama.weight == true` : /[hostname]:[port]-[0~39]
 
-  - MEMCACHED_DISTRIBUTION_CONSISTENT_WEIGHTED
+  - `MEMCACHED_DISTRIBUTION_CONSISTENT_WEIGHTED`
     - ketama weight가 true로 설정됩니다.
-    - distribution에 활용되는 해시 함수는 md5 입니다.
-      - md5 결과가 128bit 이므로 한 번의 해싱 결과로 4개의 키가 생성됩니다.
-    - 해싱에 사용되는 서버 노드 포인터 키 구성은 다음과 같습니다.
+    - 서버 노드 포인터 생성을 위해 해싱되는 문자열 구성이 다음과 같습니다.
       - 서버가 default port(11211)을 사용하는 경우 : `[hostname]-[1~40]`
       - 서버에 port 주어진 경우 : `[hostname]:[port]-[1~40]`
 
 ### ketama weight
-- consistent hash ring 구성 시 각 서버마다의 hash key 개수에 대한 가중치 값입니다.
+- consistent hash ring 구성 시 각 서버마다의 포인터 개수에 대한 가중치 값입니다.
 - Default
   - libmemcached : `false`
   - arcus : `true`
@@ -121,12 +123,12 @@
 
 - weight의 설정에 따라 consistent hash ring 구성 방식이 달라집니다.
 
-  - weight == true
+  - `weight == true`
     - 서버 노드 당 포인터 개수 : 160개
     - 서버마다 서로 다른 포인터 개수 지정 가능
     - hash 알고리즘 : md5 (base_hash 관계없이 수행)
 
-  - wehgit == false
+  - `wehgit == false`
     - 서버 노드 당 포인터 개수 : 100개 
     - 서버마다 서로 다른 포인터 개수 지정 불가
     - hash 알고리즘 : base_hash (지정된 알고리즘)
