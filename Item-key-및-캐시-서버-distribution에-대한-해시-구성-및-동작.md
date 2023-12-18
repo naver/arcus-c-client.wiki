@@ -2,16 +2,16 @@
 
 - C Client에서는 10가지의 해시 알고리즘이 존재하며, 이 해시 알고리즘은 [base_hash](#base_hash), [distribution_hash](#distribution_hash)를 지정하는 데에 활용됩니다.
 
-- 서버 클러스터의 distribution 방식의 경우 7가지의 [distribution type](#distribution-type)을 지정 가능하며, 그 중 4가지 방식이 continuum hash ring을 구성하게 됩니다.
+- 서버 클러스터의 distribution 방식의 경우 7가지의 [distribution type](#distribution-type)을 지정 가능하며, 그 중 4가지 방식이 consistent hash ring을 구성하게 됩니다.
 
-- continuum hash ring 구성 시 [ketama weight](#ketama-weight)를 줌으로써 생성되는 서버마다의 노드 포인터 수를 다르게 지정할 수 있습니다.
+- consistent hash ring 구성 시 [ketama weight](#ketama-weight)를 줌으로써 생성되는 서버마다의 노드 포인터 수를 다르게 지정할 수 있습니다.
 
 ## Hash Function 지정
 ### base_hash
 - Item key를 서버 클러스터로 분배하기 위해 해싱을 할 때에 해당 function을 활용합니다. 
 - Default
   - libmemcached : `one at a time`
-  - arcus : `md5` [<sup>참조</sup>](#arcus-c-client-init)
+  - arcus : `md5` [<sup>1\)</sup>](#1-arcus-c-client-init)
 - 관련 함수
 
   ```c
@@ -72,12 +72,12 @@
     MEMCACHED_DISTRIBUTION_VIRTUAL_BUCKET,
     MEMCACHED_DISTRIBUTION_CONSISTENT_MAX
   ```
-- 전체 distribution type 중 continuum hash ring을 구성하는 type은 아래와 같습니다.
+- 전체 distribution type 중 consistent hash ring을 구성하는 type은 아래와 같습니다.
   - distribution type과 [ketama weight](#ketama-weight) 값에 따라 구성 결과가 달라지게 됩니다.
   - MEMCACHED_DISTRIBUTION_CONSISTENT
     - 해당 방식의 distribution 동작 방식은 KETAMA와 동일합니다.
   - MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA
-    - 해싱에 사용되는 <u>서버 노드 포인터 키</u>[<sup>참조</sup>](#arcus-c-client-init) 구성이 다음과 같습니다.
+    - 해싱에 사용되는 서버 노드 포인터 [<sup>2\)</sup>](#2-서버-노드-포인터) 구성이 다음과 같습니다.
       - 서버가 default port(11211)을 사용하는 경우
         - `ketama.weight == false` : [hostname]-[1~100]
         - ketama.weight == true : `[hostname]-[1~40]`
@@ -103,7 +103,7 @@
       - 서버에 port 주어진 경우 : `[hostname]:[port]-[1~40]`
 
 ### ketama weight
-- continuum hash ring 구성 시 서버 노드 포인터 개수에 대한 가중치 값입니다.
+- consistent hash ring 구성 시 서버 노드 포인터 개수에 대한 가중치 값입니다.
 - 초기 default 값
   - libmemcached : `false`
   - arcus : `true`
@@ -118,7 +118,7 @@
   ```c
   memcached_behavior_set(ptr, MEMCACHED_BEHAVIOR_KETAMA_WEIGHTED, weight = true/false)
   ```
-- weight의 설정에 따라 continuum hash ring 구성 방식이 달라집니다.
+- weight의 설정에 따라 consistent hash ring 구성 방식이 달라집니다.
   - weight == true
     - 기본 서버 노드 포인터 개수 : 160개
     - 서버마다 서로 다른 포인터 개수 지정 가능
@@ -130,7 +130,7 @@
 
 ## 참조
 
-### arcus c client init
+### 1) arcus c client init
 - do_arcus_init 함수 일부 코드
   - 사용자가 서버 모델 초기화 메소드로 `arcus_connect` 함수 호출 시 실행되는 함수입니다.
 ```c
@@ -141,6 +141,6 @@ static inline arcus_return_t do_arcus_init(memcached_st *mc, ...)
   memcached_behavior_set_key_hash(mc, MEMCACHED_HASH_MD5);
 ```
 
-### 서버 노드 포인터
+### 2) 서버 노드 포인터
 - 한 서버 노드가 consistent hash ring에서 갖게 되는 hash key들을 생성하기 위해 해당 서버 노드 고유의 문자열들을 의미합니다.
 - libmemcached에서 해당 값들에 대해 pointer 라는 용어를 사용합니다.
