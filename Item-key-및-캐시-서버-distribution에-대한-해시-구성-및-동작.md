@@ -77,7 +77,7 @@
   - MEMCACHED_DISTRIBUTION_CONSISTENT
     - 해당 방식의 distribution 동작 방식은 KETAMA와 동일합니다.
   - MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA
-    - 해싱에 사용되는 <u>서버 노드 포인터 키[<sup>참조</sup>](#arcus-c-client-init) 구성이 다음과 같습니다.
+    - 해싱에 사용되는 <u>서버 노드 포인터 키</u>[<sup>참조</sup>](#arcus-c-client-init) 구성이 다음과 같습니다.
       - 서버가 default port(11211)을 사용하는 경우
         - `ketama.weight == false` : [hostname]-[1~100]
         - ketama.weight == true : `[hostname]-[1~40]`
@@ -142,4 +142,5 @@ static inline arcus_return_t do_arcus_init(memcached_st *mc, ...)
 ```
 
 ### 서버 노드 포인터
-- 한 서버 노드가 consistent hash ring에서 갖게 되는 hash key 들을 의미합니다.
+- 한 서버 노드가 consistent hash ring에서 갖게 되는 hash key들을 생성하기 위해 해당 서버 노드 고유의 문자열들을 의미합니다.
+- libmemcached에서 해당 값들에 대해 pointer 라는 용어를 사용합니다.
