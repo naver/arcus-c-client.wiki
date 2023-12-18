@@ -9,7 +9,7 @@
 ## Hash Function 지정
 ### base_hash
 - Item key를 서버 클러스터로 분배하기 위해 해싱을 할 때에 해당 function을 활용합니다. 
-- default
+- Default
   - libmemcached : `one at a time`
   - arcus : `md5` [<sup>참조</sup>](#arcus-c-client-init)
 - 관련 함수
@@ -20,7 +20,7 @@
   - type 인자를 통해 주어진 Item key에 대해 hash function을 지정
 
     ```c
-      MEMCACHED_HASH_DEFAULT, //one at a time (Jenkins hash)
+      MEMCACHED_HASH_DEFAULT, // One at a time
       MEMCACHED_HASH_MD5,
       MEMCACHED_HASH_CRC,
       MEMCACHED_HASH_FNV1_64,
@@ -29,9 +29,9 @@
       MEMCACHED_HASH_FNV1A_32,
       MEMCACHED_HASH_HSIEH,
       MEMCACHED_HASH_MURMUR,
-      MEMCACHED_HASH_JENKINS, //lookup3 (Jenkins hash)
+      MEMCACHED_HASH_JENKINS, // Lookup3
       MEMCACHED_HASH_CUSTOM,
-      MEMCACHED_HASH_MAX, //it is used for error
+      MEMCACHED_HASH_MAX, // It is used for error
     ```
   - MEMCACHED_HASH_DEFAULT 와 MEMCACHED_HASH_JENKINS 는 서로 다른 해시 함수입니다.
     - MEMCACHED_HASH_DEFAULT 는 Jenkins hash 함수 중 하나인 one at a time 해시를 사용합니다.
@@ -39,8 +39,8 @@
 
 ### distribution_hash
 - 해당 해시 함수를 실제로 활용하고 있지는 않습니다.
-- default
-  - libmemcached : `one at a time(Jenkins hash)`
+- Default
+  - libmemcached : `one at a time`
   - arcus : `md5`
 - 관련 함수
 
@@ -142,3 +142,4 @@ static inline arcus_return_t do_arcus_init(memcached_st *mc, ...)
 ```
 
 ### 서버 노드 포인터
+- 한 서버 노드가 consistent hash ring에서 갖게 되는 hash key 들을 의미합니다.
