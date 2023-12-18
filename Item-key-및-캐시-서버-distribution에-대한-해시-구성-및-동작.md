@@ -80,7 +80,7 @@
     - 해싱에 사용되는 서버 노드 포인터 [<sup>2\)</sup>](#2-서버-노드-포인터) 구성이 다음과 같습니다.
       - 서버가 default port(11211)을 사용하는 경우
         - `ketama.weight == false` : [hostname]-[1~100]
-        - ketama.weight == true : `[hostname]-[1~40]`
+        - ketama.weight == true : `[hostname]-[1~40]` [<sup>3\)</sup>](#3-포인터-개수)
       - 서버에 port 주어진 경우
         - weight == false : `[hostname]:[port]-[1~100]`
         - weight == true : `[hostname]:[port]-[1~40]`
@@ -103,11 +103,11 @@
       - 서버에 port 주어진 경우 : `[hostname]:[port]-[1~40]`
 
 ### ketama weight
-- consistent hash ring 구성 시 서버 노드 포인터 개수에 대한 가중치 값입니다.
+- consistent hash ring 구성 시 각 서버마다의 hash key 개수에 대한 가중치 값입니다.
 - 초기 default 값
   - libmemcached : `false`
   - arcus : `true`
-- weight 값에 대한 서버가 갖는 노드 포인터 수는 아래와 같습니다.
+- weight 값에 대한 서버가 갖는 포인터 수는 아래와 같습니다.
   - pointer_per_server = $\frac{weight_{host} \times {n_{servers}} \times {160}}{weight_{total}}$
   - $weight_{host}$  = 해당 서버가 갖는 weight 값 (uint32_t)
   - $weight_{total}$ = 클러스터 내 서버들이 갖는 weight의 총합 (uint64_t)
@@ -118,11 +118,14 @@
   ```c
   memcached_behavior_set(ptr, MEMCACHED_BEHAVIOR_KETAMA_WEIGHTED, weight = true/false)
   ```
+
 - weight의 설정에 따라 consistent hash ring 구성 방식이 달라집니다.
+
   - weight == true
     - 서버 노드 당 hash key 개수 : 160개
     - 서버마다 서로 다른 포인터 개수 지정 가능
     - hash 알고리즘 : md5 (base_hash 관계없이 수행)
+
   - wehgit == false
     - 서버 노드 당 hash key 개수 : 100개 
     - 서버마다 서로 다른 포인터 개수 지정 불가
@@ -142,5 +145,10 @@ static inline arcus_return_t do_arcus_init(memcached_st *mc, ...)
 ```
 
 ### 2) 서버 노드 포인터
-- 한 서버 노드가 consistent hash ring에서 갖게 되는 hash key들을 생성하기 위해 해당 서버 노드 고유의 문자열들을 의미합니다.
+- 한 서버 노드가 consistent hash ring에서 갖게 되는 hash key들을 생성하기 위한 해당 서버 노드 고유의 문자열들을 의미합니다.
 - libmemcached에서 해당 값들에 대해 pointer 라는 용어를 사용합니다.
+
+
+### 3) 포인터 개수
+- ketama weight가 true인 경우, 무조건 md5 hash를 활용하게 됩니다.
+- md5 해싱 결과는 128 bit 이고, consistent hash ring의 hash key는 32bit이므로 하나의 포인터로부터 4개의 hash key를 얻을 수 있습니다.
