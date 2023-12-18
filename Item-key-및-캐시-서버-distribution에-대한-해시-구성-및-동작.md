@@ -33,7 +33,7 @@
       MEMCACHED_HASH_CUSTOM,
       MEMCACHED_HASH_MAX, //it is used for error
     ```
-  - MEMCACHED_HASH_DEFAULT 와 MEMCACHED_HASH_JENKINS 는 다른 해시를 의미합니다.
+  - MEMCACHED_HASH_DEFAULT 와 MEMCACHED_HASH_JENKINS 는 서로 다른 해시 함수입니다.
     - MEMCACHED_HASH_DEFAULT 는 Jenkins hash 함수 중 하나인 one at a time 해시를 사용합니다.
     - MEMCACHED_HASH_JENKINS 는 Jenkins hash 함수 중 하나인 lookup3 해시를 사용합니다.
 
@@ -72,14 +72,15 @@
     MEMCACHED_DISTRIBUTION_VIRTUAL_BUCKET,
     MEMCACHED_DISTRIBUTION_CONSISTENT_MAX
   ```
-- 전체 type 중 continuum hash ring을 구성하는 type은 아래와 같습니다.
+- 전체 distribution type 중 continuum hash ring을 구성하는 type은 아래와 같습니다.
+  - distribution type과 [ketama weight](#ketama-weight) 값에 따라 구성 결과가 달라지게 됩니다.
   - MEMCACHED_DISTRIBUTION_CONSISTENT
     - 해당 방식의 distribution 동작 방식은 KETAMA와 동일합니다.
   - MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA
-    - 해싱에 사용되는 서버 노드 포인터 키 구성이 다음과 같습니다.
+    - 해싱에 사용되는 <u>서버 노드 포인터 키[<sup>참조</sup>](#arcus-c-client-init) 구성이 다음과 같습니다.
       - 서버가 default port(11211)을 사용하는 경우
-        - weight == false : `[hostname]-[1~100]`
-        - weight == true : `[hostname]-[1~40]`
+        - `ketama.weight == false` : [hostname]-[1~100]
+        - ketama.weight == true : `[hostname]-[1~40]`
       - 서버에 port 주어진 경우
         - weight == false : `[hostname]:[port]-[1~100]`
         - weight == true : `[hostname]:[port]-[1~40]`
@@ -139,3 +140,5 @@ static inline arcus_return_t do_arcus_init(memcached_st *mc, ...)
   memcached_behavior_set(mc, MEMCACHED_BEHAVIOR_DISTRIBUTION,    MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA_SPY);
   memcached_behavior_set_key_hash(mc, MEMCACHED_HASH_MD5);
 ```
+
+### 서버 노드 포인터
