@@ -80,8 +80,8 @@
       Currently MEMCACHED_DISTRIBUTION_CONSISTENT is an alias for the value MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA.
       ```
   - `MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA`
-    - 서버 노드 포인터 [<sup>2\)</sup>](#2-서버-노드-포인터) 생성을 위해 해싱되는 문자열 구성이 다음과 같습니다.
-      - (생성되는 서버 당 노드 포인터 개수는 [ketama weight](#ketama-weight)를 참조바랍니다.)
+    - 서버 노드 포인트 [<sup>2\)</sup>](#2-서버-노드-포인트) 생성을 위해 해싱되는 문자열 구성이 다음과 같습니다.
+      - (서버 당 생성되는 노드 포인트 개수는 [ketama weight](#ketama-weight)를 참조바랍니다.)
       - 서버가 default port(11211)을 사용하는 경우
         - `ketama.weight == false` : [hostname]-[1~100]
         - `ketama.weight == true` : [hostname]-[1~40] [<sup>3\)</sup>](#3-구성에-필요한-문자열이-40개인-이유)
@@ -89,28 +89,28 @@
         - `ketama.weight == false` : [hostname]:[port]-[1~100]
         - `ketama.weight == true` : [hostname]:[port]-[1~40]
   - `MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA_SPY`
-    - 서버 노드 포인터 생성을 위해 해싱되는 문자열 구성은 다음과 같습니다.
+    - 서버 노드 포인트 생성을 위해 해싱되는 문자열 구성은 다음과 같습니다.
       - zookeeper를 사용하는 경우
         - `ketama.weight == false` : [hostname]:[port]-[0~99]
         - `ketama.weight == true` : [hostname]:[port]-[0~39]
       - zookeeper를 사용하지 않는 경우
-        - `ketama.weight == false` : /[hostname]:[port]-[0~159]
+        - `ketama.weight == false` : /[hostname]:[port]-[0~99]
         - `ketama.weight == true` : /[hostname]:[port]-[0~39]
 
   - `MEMCACHED_DISTRIBUTION_CONSISTENT_WEIGHTED`
     - ketama weight가 true로 설정됩니다.
     - 서버 노드 포인터 생성을 위해 해싱되는 문자열 구성이 다음과 같습니다.
-      - 서버가 default port(11211)을 사용하는 경우 : `[hostname]-[1~40]`
-      - 서버에 port 주어진 경우 : `[hostname]:[port]-[1~40]`
+      - `서버가 default port(11211)을 사용하는 경우` : [hostname]-[1~40]
+      - `서버에 port 주어진 경우` : [hostname]:[port]-[1~40]
   - distribution type 에 따라 결정된 문자열들을 해싱하여 하나의 array에 넣습니다. 그 다음, 해시값 순으로 정렬 [<sup>4\)</sup>](#4-consistent-hash-ring-구성을-위한-정렬-중-동일-해시값-존재-시) 하여, consistent hash ring을 구성합니다.
     - Item을 클러스터 내 서버로 분배될 때, consistent hash ring에서 해싱된 Item key 기준으로 이진 탐색하여 알맞은 서버를 찾게됩니다. 
 
 ### ketama weight
-- consistent hash ring 구성 시 각 서버마다의 포인터 개수에 대한 가중치 값입니다.
+- consistent hash ring 구성 시 각 서버마다의 포인트 개수에 대한 가중치 값입니다.
 - Default
   - libmemcached : `false`
   - arcus : `true`
-- weight 값에 대한 서버가 갖는 포인터 수는 아래와 같습니다.
+- weight 값에 대한 서버가 갖는 포인트 수는 아래와 같습니다.
   - pointer_per_server = $\frac{weight_{host} \times {n_{s}} \times {160}}{weight_{total}}$
   - $weight_{host}$  = 해당 서버가 갖는 weight 값 (_uint32_t_)
   - $weight_{total}$ = 클러스터 내 서버들이 갖는 weight의 총합 (_uint64_t_)
@@ -148,7 +148,7 @@ static inline arcus_return_t do_arcus_init(memcached_st *mc, ...)
   memcached_behavior_set_key_hash(mc, MEMCACHED_HASH_MD5);
 ```
 
-### 2) 서버 노드 포인터
+### 2) 서버 노드 포인트
 - consistent hash ring을 구성하는 요소들을 의미합니다.
 - 서버 노드 인덱스와 고유 문자열(ip, port, index)를 해싱한 값(hash key)을 저장합니다.
 - libmemcached 에서 이를 가리키는 말로 '포인터' 라는 용어를 사용하고 있습니다.
