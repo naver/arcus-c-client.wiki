@@ -4,7 +4,7 @@
 
 - 서버 클러스터의 distribution 방식의 경우 7가지의 [distribution type](#distribution-type)을 지정할 수 있습니다. 그 중 4가지 방식이 consistent hash ring을 구성하게 됩니다.
 
-- consistent hash ring 구성 시 [ketama weight](#ketama-weight)를 줌으로써 생성되는 서버마다의 노드 포인터 수를 다르게 지정할 수 있습니다.
+- consistent hash ring 구성 시 [ketama weight](#ketama-weight)를 줌으로써 생성되는 서버마다의 노드 포인트 수를 다르게 지정할 수 있습니다.
 
 ## Hash Function 지정
 ### base_hash
@@ -99,7 +99,7 @@
 
   - `MEMCACHED_DISTRIBUTION_CONSISTENT_WEIGHTED`
     - ketama weight가 true로 설정됩니다.
-    - 서버 노드 포인터 생성을 위해 해싱되는 문자열 구성이 다음과 같습니다.
+    - 서버 노드 포인트 생성을 위해 해싱되는 문자열 구성이 다음과 같습니다.
       - 서버가 default port(11211)을 사용하는 경우 : [hostname]-[1~40]
       - 서버에 port 주어진 경우 : [hostname]:[port]-[1~40]
   - distribution type 에 따라 결정된 문자열들을 해싱하여 하나의 array에 넣습니다. 그 다음, 해시값 순으로 정렬 [<sup>4\)</sup>](#4-consistent-hash-ring-구성을-위한-정렬-중-동일-해시값-존재-시) 하여, consistent hash ring을 구성합니다.
@@ -125,13 +125,13 @@
 - weight의 설정에 따라 consistent hash ring 구성 방식이 달라집니다.
 
   - `weight == true`
-    - 기본 포인터 개수 [<sup>5\)</sup>](#5-기본-포인터-개수) : 160개
-    - 서버마다 서로 다른 포인터 개수 지정 가능
+    - 기본 포인트 개수 [<sup>5\)</sup>](#5-기본-포인트-개수) : 160개
+    - 서버마다 서로 다른 포인트 개수 지정 가능
     - hash 알고리즘 : md5 (base_hash 관계없이 수행)
 
   - `wehgit == false`
-    - 기본 포인터 개수 : 100개
-    - 서버마다 서로 다른 포인터 개수 지정 불가
+    - 기본 포인트 개수 : 100개
+    - 서버마다 서로 다른 포인트 개수 지정 불가
     - hash 알고리즘 : base_hash (지정된 알고리즘)
 
 
@@ -157,11 +157,11 @@ static inline arcus_return_t do_arcus_init(memcached_st *mc, ...)
 
 ### 3) 구성에 필요한 문자열이 40개인 이유
 - ketama weight가 true인 경우, 무조건 md5 hash를 활용하게 됩니다.
-- md5 해싱 결과는 128 bit 이고, consistent hash ring 구성을 위한 hash data는 32bit이므로 하나의 해시값로부터 4개의 포인터를 얻을 수 있습니다.
-- 클러스터 내 weight가 모두 동일하면, 하나의 서버 노드는 160개의 포인터를 가지므로 40개의 문자열만 만들면 됩니다.
+- md5 해싱 결과는 128 bit 이고, consistent hash ring 구성을 위한 hash data는 32bit이므로 하나의 해시값로부터 4개의 포인트를 얻을 수 있습니다.
+- 클러스터 내 weight가 모두 동일하면, 하나의 서버 노드는 160개의 포인트를 가지므로 40개의 문자열만 만들면 됩니다.
 
 ### 4) consistent hash ring 구성을 위한 정렬 중 동일 해시값 존재 시
 - 해당 hash data를 만든 두 서버의 hostname, port를 strcmp 함수를 활용하여 비교합니다.
 
-### 5) 기본 포인터 개수
-- 클러스터 내 weight가 모두 동일하거나 weight가 설정되지 않아 서버마다의 포인터 수가 동일한 경우를 의미합니다. 
+### 5) 기본 포인트 개수
+- 클러스터 내 weight가 모두 동일하거나 weight가 설정되지 않아 서버마다의 포인트 수가 동일한 경우를 의미합니다. 
