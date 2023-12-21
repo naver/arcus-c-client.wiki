@@ -5,3 +5,7 @@
 - [io 모듈](io-모듈)
 - [response 모듈](response-모듈)
 - [Item key 및 캐시 서버 distribution에 대한 해시 구성 및 동작](Item-key-및-캐시-서버-distribution에-대한-해시-구성-및-동작)
+
+
+## Appendix
+- [libmemcached에서의 0.53 버전까지의 Distribution type 변천사](libmemcached에서의-0.53-버전까지의-Distribution-type-변천사)
