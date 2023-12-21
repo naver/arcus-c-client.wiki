@@ -25,6 +25,19 @@
   - `MEMCACHED_DISTRIBUTION_CONSISTENT_WEIGHTED`
   - `MEMCACHED_DISTRIBUTION_VIRTUAL_BUCKET`
 
+## BEHAVIOR_KETAMA vs BEHAVIOR_KETAMA_WEIGHT
+
 MEMCACHED_BEHAVIOR_KETAMA
-- ~ v0.15 : 기능 구현 부 존재 x
-- v0.20 ~ : distribution type을 KETAMA로 변경
+- memcached_behavior_set(ptr, MEMCACHED_BEHAVIOR_KETAMA, true / false)
+  - ~ v0.15 : 별다른 기능 X
+  - v0.20 ~ : 
+    - true : distribution type을 KETAMA로 변경
+    - false : distribution type을 MODULA로 변경
+    - consistent hash 재구성
+
+MEMCACHED_BEHAVIOR_KETAMA_WEIGHTED
+- memcached_behavior_set(ptr, MEMCACHED_BEHAVIOR_KETAMA_WEIGHTED, true / false)
+  - v0.23 ~
+    - 무조건 distribution type을 KETAMA로 변경
+    - weight 값(true / false)만 변경
+    - consistent hash 재구성
