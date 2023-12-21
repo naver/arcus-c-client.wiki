@@ -60,7 +60,7 @@
     ```c
      memcached_behavior_set(ptr, MEMCACHED_BEHAVIOR_DISTRIBUTION, type)
     ```
-- 전체 type은 아래와 같습니다. ([부록 : libmemcached에서의 0.53 버전까지의 Distribution type 변천사](https://github.com/naver/arcus-c-client/wiki/libmemcached에서의-0.53-버전까지의-Distribution-type-변천사))
+- 전체 type은 아래와 같습니다. ([부록 : libmemcached에서의 0.53 버전까지의 Distribution](https://github.com/naver/arcus-c-client/wiki/libmemcached에서의-0.53-버전까지의-Distribution))
 
   ```c
     MEMCACHED_DISTRIBUTION_MODULA,
