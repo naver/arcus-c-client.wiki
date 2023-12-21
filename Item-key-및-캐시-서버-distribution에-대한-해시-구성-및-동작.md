@@ -60,7 +60,7 @@
     ```c
      memcached_behavior_set(ptr, MEMCACHED_BEHAVIOR_DISTRIBUTION, type)
     ```
-- 전체 type은 아래와 같습니다.
+- 전체 type은 아래와 같습니다. ([부록 : libmemcached에서의 0.53 버전까지의 Distribution type 변천사](https://github.com/naver/arcus-c-client/wiki/libmemcached에서의-0.53-버전까지의-Distribution-type-변천사))
 
   ```c
     MEMCACHED_DISTRIBUTION_MODULA,
@@ -72,6 +72,7 @@
     MEMCACHED_DISTRIBUTION_VIRTUAL_BUCKET,
     MEMCACHED_DISTRIBUTION_CONSISTENT_MAX
   ```
+
 - 전체 distribution type 중 consistent hash ring을 구성하는 type은 아래와 같으며, distribution type과 ketama-weight 값에 따라 구성 결과가 달라지게 됩니다.
   - `MEMCACHED_DISTRIBUTION_CONSISTENT`
     - 해당 방식의 distribution 동작 방식은 KETAMA와 동일합니다.
