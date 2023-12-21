@@ -94,7 +94,7 @@
         - `ketama.weight == false` : [hostname]:[port]-[0~99]
         - `ketama.weight == true` : [hostname]:[port]-[0~39]
       - zookeeper를 사용하지 않는 경우
-        - `ketama.weight == false` : /[hostname]:[port]-[0~99]
+        - `ketama.weight == false` : /[hostname]:[port]-[0~99] [<sup>4\)</sup>](#4-문자열-구성에-가-붙은-이유)
         - `ketama.weight == true` : /[hostname]:[port]-[0~39]
 
   - `MEMCACHED_DISTRIBUTION_CONSISTENT_WEIGHTED`
@@ -102,7 +102,7 @@
     - 서버 노드 포인트 생성을 위해 해싱되는 문자열 구성이 다음과 같습니다.
       - 서버가 default port(11211)을 사용하는 경우 : [hostname]-[1~40]
       - 서버에 port 주어진 경우 : [hostname]:[port]-[1~40]
-  - distribution type 에 따라 결정된 문자열들을 해싱하여 하나의 array에 넣습니다. 그 다음, 해시값 순으로 정렬 [<sup>4\)</sup>](#4-consistent-hash-ring-구성을-위한-정렬-중-동일-해시값-존재-시) 하여, consistent hash ring을 구성합니다.
+  - distribution type 에 따라 결정된 문자열들을 해싱하여 하나의 array에 넣습니다. 그 다음, 해시값 순으로 정렬 [<sup>5\)</sup>](#5-consistent-hash-ring-구성을-위한-정렬-중-동일-해시값-존재-시) 하여, consistent hash ring을 구성합니다.
     - Item을 클러스터 내 서버로 분배될 때, consistent hash ring에서 해싱된 Item key 기준으로 이진 탐색하여 알맞은 서버를 찾게됩니다. 
 
 ### ketama weight
@@ -125,7 +125,7 @@
 - weight의 설정에 따라 consistent hash ring 구성 방식이 달라집니다.
 
   - `weight == true`
-    - 기본 포인트 개수 [<sup>5\)</sup>](#5-기본-포인트-개수) : 160개
+    - 기본 포인트 개수 [<sup>6\)</sup>](#6-기본-포인트-개수) : 160개
     - 서버마다 서로 다른 포인트 개수 지정 가능
     - hash 알고리즘 : md5 (base_hash 관계없이 수행)
 
@@ -160,8 +160,14 @@ static inline arcus_return_t do_arcus_init(memcached_st *mc, ...)
 - md5 해싱 결과는 128 bit 이고, consistent hash ring 구성을 위한 hash data는 32bit이므로 하나의 해시값로부터 4개의 포인트를 얻을 수 있습니다.
 - 클러스터 내 weight가 모두 동일하면, 하나의 서버 노드는 160개의 포인트를 가지므로 40개의 문자열만 만들면 됩니다.
 
-### 4) consistent hash ring 구성을 위한 정렬 중 동일 해시값 존재 시
+### 4) 문자열 구성에 '/'가 붙은 이유
+- KETAMA_SPY type은 spymemcached 의 동작 방식을 따라가기 위함
+- spymemcached 에서의 서버 노드 포인터 구성을 위한 문자열 생성 방식
+  - 2.5rc1 버전 이전 : /[hostname]:[port]-[0~39]
+  - 2.5rc2 버전 이후 : [hostname]:[port]-[0~39] 
+
+### 5) consistent hash ring 구성을 위한 정렬 중 동일 해시값 존재 시
 - 해당 hash data를 만든 두 서버의 hostname, port를 strcmp 함수를 활용하여 비교합니다.
 
-### 5) 기본 포인트 개수
+### 6) 기본 포인트 개수
 - 클러스터 내 weight가 모두 동일하거나 weight가 설정되지 않아 서버마다의 포인트 수가 동일한 경우를 의미합니다. 
