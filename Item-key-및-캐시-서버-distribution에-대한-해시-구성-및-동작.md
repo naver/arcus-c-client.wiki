@@ -164,8 +164,8 @@ static inline arcus_return_t do_arcus_init(memcached_st *mc, ...)
 ### 4) 문자열 구성에 '/'가 붙은 이유
 - KETAMA_SPY type은 spymemcached 의 동작 방식을 따라가기 위함
 - spymemcached 에서의 서버 노드 포인터 구성을 위한 문자열 생성 방식
-  - 2.5rc1 버전 이전 : /[hostname]:[port]-[0~39]
-  - 2.5rc2 버전 이후 : [hostname]:[port]-[0~39] 
+  - 2.5rc1 버전 이전 : /[hostname]:[port]-[0~39 or 99]
+  - 2.5rc2 버전 이후 : [hostname]:[port]-[0~39 or 99] 
 
 ### 5) consistent hash ring 구성을 위한 정렬 중 동일 해시값 존재 시
 - 해당 hash data를 만든 두 서버의 hostname, port를 strcmp 함수를 활용하여 비교합니다.
