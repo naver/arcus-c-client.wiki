@@ -4,7 +4,7 @@
     - `MEMCACHED_DISTRIBUTION_MODULA`
     - `MEMCACHED_DISTRIBUTION_CONSISTENT`
       - consistent hash 구성 시 wheel 이라는 자료구조를 사용
-      - wheel : 배열에서 서버마다 특정 칸만큼 순서대로 포인트를 가짐
+      - wheel : 배열에서 서버마다 특정 칸만큼 순서대로 반복하여 포인트를 가짐
         - ex) 3개의 서버(0, 1, 2)가 3개의 칸마다 포인트를 가지는 경우
         - 0 0 0 1 1 1 2 2 2 0 0 0 1 1 1 ...
 - v0.20 : KETAMA, WHEEL type 추가
