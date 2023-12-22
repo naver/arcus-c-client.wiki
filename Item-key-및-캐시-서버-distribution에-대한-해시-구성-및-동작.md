@@ -84,11 +84,11 @@
     - 서버 노드 포인트 [<sup>2\)</sup>](#2-서버-노드-포인트) 생성을 위해 해싱되는 문자열 구성이 다음과 같습니다.
       - (서버 당 생성되는 노드 포인트 개수는 [ketama weight](#ketama-weight)를 참조바랍니다.)
       - 서버가 default port(11211)을 사용하는 경우
-        - `ketama.weight == false` : [hostname]-[1~100]
-        - `ketama.weight == true` : [hostname]-[1~40] [<sup>3\)</sup>](#3-구성에-필요한-문자열이-40개인-이유)
+        - `ketama.weight == false` : [hostname]-[0~99]
+        - `ketama.weight == true` : [hostname]-[0~39] [<sup>3\)</sup>](#3-구성에-필요한-문자열이-40개인-이유)
       - 서버에 port(11211 제외) 가 주어진 경우
-        - `ketama.weight == false` : [hostname]:[port]-[1~100]
-        - `ketama.weight == true` : [hostname]:[port]-[1~40]
+        - `ketama.weight == false` : [hostname]:[port]-[0~99]
+        - `ketama.weight == true` : [hostname]:[port]-[0~39]
   - `MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA_SPY`
     - 서버 노드 포인트 생성을 위해 해싱되는 문자열 구성은 다음과 같습니다.
       - zookeeper를 사용하는 경우
