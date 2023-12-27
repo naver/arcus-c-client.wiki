@@ -101,8 +101,8 @@
   - `MEMCACHED_DISTRIBUTION_CONSISTENT_WEIGHTED`
     - ketama weight가 true로 설정됩니다.
     - 서버 노드 포인트 생성을 위해 해싱되는 문자열 구성이 다음과 같습니다.
-      - 서버가 default port(11211)을 사용하는 경우 : [hostname]-[1~40]
-      - 서버에 port 주어진 경우 : [hostname]:[port]-[1~40]
+      - 서버가 default port(11211)을 사용하는 경우 : [hostname]-[0~39]
+      - 서버에 port 주어진 경우 : [hostname]:[port]-[0~39]
   - distribution type 에 따라 결정된 문자열들을 해싱하여 하나의 array에 넣습니다. 그 다음, 해시값 순으로 정렬 [<sup>5\)</sup>](#5-consistent-hash-ring-구성을-위한-정렬-중-동일-해시값-존재-시) 하여, consistent hash ring을 구성합니다.
     - Item을 클러스터 내 서버로 분배될 때, consistent hash ring에서 해싱된 Item key 기준으로 이진 탐색하여 알맞은 서버를 찾게됩니다. 
 
