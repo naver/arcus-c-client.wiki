@@ -36,7 +36,7 @@ memcached_return_t memcached_server_add_with_weight(memcached_st *ptr,
                                                     in_port_t port,
                                                     uint32_t weight)
 ```
-- 서버 설정 정보(서버 리스트, 프로토콜 등등)가 들어있는 구조체를 인자로 받아 해당 구조체 내 서버 리스트에서 서버를 추가
+- 서버 설정 정보(서버 리스트, Distribution Hash, 프로토콜 등등)가 들어있는 구조체를 인자로 받아 해당 구조체 내 서버 리스트에서 서버를 추가
   - 이미 구성된 정보에 서버가 추가됨에 따라 Distribution Hash를 재구성합니다.
 - 사용자 접근 가능 (`외부 함수`)
 - `하나의 서버`를 서버 리스트에 추가
@@ -55,7 +55,7 @@ memcached_return_t memcached_server_push_with_serverinfo(memcached_st *ptr,
                                                          memcached_server_info_st *serverinfo,
                                                          uint32_t servercount)
 ```
-- 서버 설정 정보(서버 리스트, 프로토콜 등등)가 들어있는 구조체를 인자로 받아 해당 구조체 내 서버 리스트에서 다수개의 서버를 추가
+- 서버 설정 정보(서버 리스트, Distribution Hash, 프로토콜 등등)가 들어있는 구조체를 인자로 받아 해당 구조체 내 서버 리스트에서 다수개의 서버를 추가
   - 이미 구성된 정보에 서버가 추가됨에 따라 Distribution Hash를 재구성합니다.
 - 사용자 접근 가능 (`외부 함수`)
 - `다수 개의 서버`를 서버 리스트에 추가
