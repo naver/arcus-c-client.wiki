@@ -9,3 +9,6 @@
 
 ## Appendix
 - [libmemcached에서의 0.53 버전까지의 Distribution](libmemcached에서의-0.53-버전까지의-Distribution)
+
+## FAQ
+- [Unit test](Unit-test)
